@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest-950: #0b2116;
+  --color-forest-900: #123524;
+  --color-forest-800: #1a4731;
+  --color-forest-700: #245c40;
+  --color-forest-600: #2e7351;
+  --color-forest-300: #a3c4b2;
+  --color-forest-200: #c7ddd0;
+  --color-forest-100: #e5efe9;
+  --color-forest-50: #f2f7f4;
+
+  --color-cream-50: #fcfbf8;
+  --color-cream-100: #f6f4ef;
+  --color-cream-200: #ece8de;
+  --color-cream-300: #dfd9cc;
+
+  --color-brass-500: #b08d57;
+  --color-brass-400: #c9a86a;
+  --color-brass-100: #f6efe2;
+
+  --color-ink-900: #141c18;
+  --color-ink-800: #222d27;
+  --color-ink-700: #334039;
+  --color-ink-600: #46534c;
+  --color-ink-500: #5a655f;
+  --color-ink-400: #7c8781;
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f6f4ef;
+    color: #141c18;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #f6f4ef;
+    color: #141c18;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Transparency checkerboard for PNG logo & official company stamp previews */
+.bg-checkerboard {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #eceae4 25%, transparent 25%),
+    linear-gradient(-45deg, #eceae4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eceae4 75%),
+    linear-gradient(-45deg, transparent 75%, #eceae4 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Safe-area spacing for installed mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Standard reusable form control styling */
+.field-input {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid #d8d2c5;
+  background-color: #ffffff;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #141c18;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-input::placeholder {
+  color: #8a948e;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: #123524;
+  box-shadow: 0 0 0 3px rgba(18, 53, 36, 0.12);
+}
+
+.field-input:disabled {
+  background-color: #f3f1ec;
+  color: #7c8781;
+  cursor: not-allowed;
+}
+
+.field-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #334039;
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.01em;
+}
+
+/* Print-only portal stays hidden on screen */
+.print-only-portal {
+  display: none;
+}
+
+/* Full executive print stylesheet for official stamped receipts, statements & agreements */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body.is-printing-document > *:not(.print-only-portal) {
+    display: none !important;
+  }
+
+  body.is-printing-document .print-only-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .official-doc-sheet {
+    box-shadow: none !important;
+    border: 1px solid #cbd5ce !important;
+    border-radius: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 10mm !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .official-doc-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .official-doc-stamp {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
